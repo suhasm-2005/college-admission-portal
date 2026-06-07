@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Apply | Aurora Institute{% endblock %}
+
+{% block content %}
+<section class="page-shell">
+    <div class="page-intro">
+        <span class="eyebrow">Online application</span>
+        <h1>Start your Aurora application</h1>
+        <p>Complete the form below. Your profile will move to the admin desk for validation after submission.</p>
+    </div>
+
+    <div class="form-layout">
+        <form class="panel form-panel" method="POST" enctype="multipart/form-data" data-application-form>
+            <label>
+                Full Name
+                <input type="text" name="full_name" placeholder="Enter your full name" minlength="3" pattern="[A-Za-z][A-Za-z .'-]{2,98}" required data-name-input>
+                <small class="field-hint">Only letters, spaces, dots, hyphens, and apostrophes are accepted.</small>
+            </label>
+
+            <label>
+                Email Address
+                <input type="email" name="email" placeholder="name@example.com" required data-email-input>
+                <small class="field-hint">Use an active email address. You will login with this email.</small>
+            </label>
+
+            <label>
+                Phone Number
+                <input type="tel" name="phone" placeholder="10 digit mobile number" pattern="[0-9+\-\s]{10,15}" required>
+            </label>
+
+            <label>
+                Course
+                <select name="course" required data-course-select>
+                    <option value="">Select Course</option>
+                    {% for course_name in courses %}
+                        <option value="{{ course_name }}">{{ course_name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <div class="course-preview" data-course-preview>
+                Select a course to see the focus area.
+            </div>
+
+            <div class="document-upload">
+                <h2>Required documents</h2>
+                <p>Upload clear PDF, PNG, JPG, or JPEG files. Each file should be below 8 MB.</p>
+                {% for field_name, label in document_fields.items() %}
+                    <label>
+                        {{ label }}
+                        <input type="file" name="{{ field_name }}" accept=".pdf,.png,.jpg,.jpeg" required>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <button class="btn primary full" type="submit">Submit Application</button>
+        </form>
+
+        <aside class="panel checklist">
+            <h2>Before you submit</h2>
+            <ul>
+                <li>Use an active email address for status tracking.</li>
+                <li>Make sure your phone number is correct.</li>
+                <li>Choose the program you want to be reviewed for.</li>
+                <li>After submission, login with your email to see updates.</li>
+            </ul>
+            <div class="mini-notice">
+                <strong>Campus policy</strong>
+                <p>By applying, students agree to follow college rules, anti-ragging policy, hostel discipline, and academic integrity guidelines.</p>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

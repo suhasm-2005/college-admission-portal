@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Application Status | Aurora Institute{% endblock %}
+
+{% block content %}
+<section class="page-shell {% if student %}wide{% else %}narrow{% endif %}">
+    {% if student %}
+        <div class="page-intro centered">
+            <span class="eyebrow">Application status</span>
+            <h1>Hello, {{ student.full_name }}</h1>
+            <p>Your {{ student.course }} application is currently marked as {{ student.application_status }}.</p>
+        </div>
+
+        <article class="panel status-panel">
+            <div class="status-header">
+                <div>
+                    <span class="muted">Application ID</span>
+                    <strong>#AI{{ "%04d"|format(student.id) }}</strong>
+                </div>
+                <span class="status-badge status-{{ student.application_status.lower() }}">{{ student.application_status }}</span>
+            </div>
+
+            <div class="progress-steps {{ student.application_status.lower() }}">
+                <span class="done">Submitted</span>
+                <span class="{% if student.application_status in ['Approved', 'Rejected'] %}done{% endif %}">Reviewed</span>
+                <span class="{% if student.application_status == 'Approved' %}done{% elif student.application_status == 'Rejected' %}rejected{% endif %}">Decision</span>
+            </div>
+
+            <dl class="detail-grid">
+                <div><dt>Email</dt><dd>{{ student.email }}</dd></div>
+                <div><dt>Phone</dt><dd>{{ student.phone }}</dd></div>
+                <div><dt>Course</dt><dd>{{ student.course }}</dd></div>
+                <div><dt>Applied On</dt><dd>{{ student.application_date.strftime('%d %b %Y, %I:%M %p') }}</dd></div>
+                {% if course_info %}
+                    <div><dt>Course Starts</dt><dd>{{ course_info.start_date }}</dd></div>
+                    <div><dt>Course Ends</dt><dd>{{ course_info.end_date }}</dd></div>
+                    <div><dt>Program Fee</dt><dd>{{ course_info.fee }}</dd></div>
+                {% endif %}
+                <div><dt>Fee Paid</dt><dd>{{ fee_summary.paid_label }}</dd></div>
+                <div><dt>Balance</dt><dd>{{ fee_summary.balance_label }}</dd></div>
+                <div><dt>Fee Status</dt><dd>{{ student.fee_status or 'Unpaid' }}</dd></div>
+            </dl>
+
+            {% if documents %}
+                <section class="dashboard-section">
+                    <h2>Submitted documents</h2>
+                    <div class="document-list">
+                        {% for document in documents %}
+                            <a href="{{ url_for('static', filename='uploads/' ~ document) }}" target="_blank" rel="noopener">Document {{ loop.index }}</a>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+
+            {% if course_info %}
+                <section class="dashboard-section">
+                    <div class="section-heading compact">
+                        <h2>Semester subjects</h2>
+                        <p>Complete course structure for {{ student.course }}.</p>
+                    </div>
+                    <div class="semester-grid">
+                        {% for semester in course_info.subjects %}
+                            <article class="semester-card">
+                                <h3>Semester {{ loop.index }}</h3>
+                                <ul>
+                                    {% for subject in semester %}
+                                        <li>{{ subject }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+
+            <section class="payment-panel">
+                <div>
+                    <h2>Fee payment</h2>
+                    {% if student.application_status == 'Approved' %}
+                        <p>Pay what you can today. The portal accepts partial payments from Rs. 1,000 until the full fee is complete.</p>
+                        <div class="fee-meter" aria-label="Fee payment progress">
+                            <span style="width: {{ fee_summary.progress }}%"></span>
+                        </div>
+                        <p><strong>{{ fee_summary.paid_label }}</strong> paid of <strong>{{ fee_summary.total_label }}</strong>. Balance: <strong>{{ fee_summary.balance_label }}</strong>.</p>
+                    {% else %}
+                        <p>Payment opens after your application is approved by the admissions desk.</p>
+                    {% endif %}
+                </div>
+                {% if student.application_status == 'Approved' and fee_summary.balance > 0 %}
+                    <form method="POST" action="{{ url_for('pay_fee', student_id=student.id) }}" class="payment-form">
+                        <label>
+                            Payment amount
+                            <input type="number" name="payment_amount" min="1000" max="{{ fee_summary.balance }}" step="500" placeholder="Enter amount" required>
+                        </label>
+                        <button class="btn primary" type="submit">Pay Now</button>
+                    </form>
+                {% elif fee_summary.balance == 0 %}
+                    <span class="status-badge status-approved">Paid</span>
+                {% else %}
+                    <span class="status-badge status-pending">Locked</span>
+                {% endif %}
+            </section>
+
+            <section class="hostel-panel">
+                <div>
+                    <h2>Hostel application</h2>
+                    {% if student.application_status == 'Approved' %}
+                        {% if student.hostel_status == 'Applied' %}
+                            <p>You have applied for <strong>{{ student.hostel_type }}</strong>. Hostel fee can be paid flexibly from Rs. 1,000.</p>
+                            <div class="fee-meter" aria-label="Hostel fee payment progress">
+                                <span style="width: {{ hostel_summary.progress }}%"></span>
+                            </div>
+                            <p><strong>{{ hostel_summary.paid_label }}</strong> paid of <strong>{{ hostel_summary.total_label }}</strong>. Balance: <strong>{{ hostel_summary.balance_label }}</strong>.</p>
+                        {% else %}
+                            <p>Admission is approved. Select a hostel option and submit your hostel application.</p>
+                            <div class="hostel-options">
+                                {% for option_name, option in hostel_options.items() %}
+                                    <article>
+                                        <strong>{{ option_name }}</strong>
+                                        <span>{{ option.fee }}</span>
+                                        <p>{{ option.features }}</p>
+                                    </article>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <p>Hostel application opens after your admission is approved.</p>
+                    {% endif %}
+                </div>
+
+                {% if student.application_status == 'Approved' and student.hostel_status != 'Applied' %}
+                    <form method="POST" action="{{ url_for('apply_hostel', student_id=student.id) }}" class="payment-form">
+                        <label>
+                            Hostel type
+                            <select name="hostel_type" required>
+                                <option value="">Select hostel</option>
+                                {% for option_name in hostel_options %}
+                                    <option value="{{ option_name }}">{{ option_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                        <button class="btn primary" type="submit">Apply for Hostel</button>
+                    </form>
+                {% elif student.application_status == 'Approved' and student.hostel_status == 'Applied' and hostel_summary.balance > 0 %}
+                    <form method="POST" action="{{ url_for('pay_hostel_fee', student_id=student.id) }}" class="payment-form">
+                        <label>
+                            Hostel payment amount
+                            <input type="number" name="hostel_payment_amount" min="1000" max="{{ hostel_summary.balance }}" step="500" placeholder="Enter amount" required>
+                        </label>
+                        <button class="btn primary" type="submit">Pay Hostel Fee</button>
+                    </form>
+                {% elif student.hostel_status == 'Applied' and hostel_summary.balance == 0 %}
+                    <span class="status-badge status-approved">Hostel Paid</span>
+                {% else %}
+                    <span class="status-badge status-pending">Locked</span>
+                {% endif %}
+            </section>
+
+            {% if student.application_status == 'Rejected' and student.rejection_reason %}
+                <div class="notice danger">
+                    <strong>Review feedback</strong>
+                    <p>{{ student.rejection_reason }}</p>
+                </div>
+            {% elif student.application_status == 'Approved' %}
+                <div class="notice success">
+                    <strong>Congratulations</strong>
+                    <p>Your profile has been validated. The admissions office will contact you for next steps.</p>
+                </div>
+            {% else %}
+                <div class="notice">
+                    <strong>Under review</strong>
+                    <p>Your application is waiting for admin validation.</p>
+                </div>
+            {% endif %}
+        </article>
+    {% else %}
+        <div class="page-intro centered">
+            <span class="eyebrow">Track application</span>
+            <h1>Check your admission status</h1>
+            <p>Enter your registered email address to find your application record.</p>
+        </div>
+
+        <form class="panel form-panel" method="POST">
+            <label>
+                Email Address
+                <input type="email" name="email" placeholder="name@example.com" required>
+            </label>
+            <button class="btn primary full" type="submit">Check Status</button>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}
