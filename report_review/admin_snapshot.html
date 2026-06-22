@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Aurora Institute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="http://127.0.0.1:5000/static/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Aurora Institute home">
+            <span class="brand-mark">AI</span>
+            <span>
+                <strong>Aurora Institute</strong>
+                <small>Admissions Portal</small>
+            </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="site-nav" data-site-nav>
+            <a href="/">Home</a>
+            <a href="/apply">Apply</a>
+            <a href="/login">Student Login</a>
+            <a href="/status">Status</a>
+            <a href="/admin/login">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        
+            
+        
+
+        
+<section class="page-shell wide">
+    <div class="admin-heading">
+        <div>
+            <span class="eyebrow">Admissions desk</span>
+            <h1>Student application reviews</h1>
+            <p>Validate applications and keep decision feedback visible to students.</p>
+        </div>
+        <a class="btn secondary" href="/admin/logout">Logout</a>
+    </div>
+
+    <div class="admin-tools">
+        <label class="search-box">
+            Search
+            <input type="search" placeholder="Search by name, email, or course" data-table-search>
+        </label>
+        <label class="search-box">
+            Filter
+            <select data-status-filter>
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="table-panel">
+        <table class="admin-table" data-admin-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Contact</th>
+                    <th>Course</th>
+                    <th>Documents</th>
+                    <th>Fee</th>
+                    <th>Hostel</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Validation</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr data-status="approved">
+                    <td>#AI0001</td>
+                    <td>
+                        <strong>Suhas M</strong>
+                    </td>
+                    <td>
+                        <span>suhas@gmail.com</span>
+                        <small>7656464644</small>
+                    </td>
+                    <td>BCA</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Partially Paid
+                        </span>
+                        <small>Rs. 20,000 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Applied
+                        </span>
+                        
+                            <small>Standard Hostel</small>
+                            <small>Rs. 30,000 / Rs. 72,000</small>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>19 Apr 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="rejected">
+                    <td>#AI0002</td>
+                    <td>
+                        <strong>tejas</strong>
+                    </td>
+                    <td>
+                        <span>tejas@gmail.com</span>
+                        <small>83744647466</small>
+                    </td>
+                    <td>BCA</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                    <td>21 Apr 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Rejected with feedback</span>
+                            
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0003</td>
+                    <td>
+                        <strong>harshu</strong>
+                    </td>
+                    <td>
+                        <span>harshu@gmail.com</span>
+                        <small>8846756747</small>
+                    </td>
+                    <td>B.Tech Computer Science</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Paid
+                        </span>
+                        <small>Rs. 95,000 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Applied
+                        </span>
+                        
+                            <small>Standard Hostel</small>
+                            <small>Rs. 72,000 / Rs. 72,000</small>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>21 Apr 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="rejected">
+                    <td>#AI0004</td>
+                    <td>
+                        <strong>balaji</strong>
+                    </td>
+                    <td>
+                        <span>balaji@gmail.com</span>
+                        <small>8727632827</small>
+                    </td>
+                    <td>B.Tech Computer Science</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                    <td>22 Apr 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Rejected with feedback</span>
+                            
+                                <p class="reason-text">Required documents are missing.</p>
+                            
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="rejected">
+                    <td>#AI0005</td>
+                    <td>
+                        <strong>sanjay</strong>
+                    </td>
+                    <td>
+                        <span>sanjay@gmail.com</span>
+                        <small>8474675757</small>
+                    </td>
+                    <td>BBA</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                    <td>24 Apr 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Rejected with feedback</span>
+                            
+                                <p class="reason-text">Academic information could not be verified.</p>
+                            
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0006</td>
+                    <td>
+                        <strong>rahul reddy</strong>
+                    </td>
+                    <td>
+                        <span>rahulreede36@gmail.com</span>
+                        <small>7975710829</small>
+                    </td>
+                    <td>B.Tech Mechanical</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>05 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0007</td>
+                    <td>
+                        <strong>harshith</strong>
+                    </td>
+                    <td>
+                        <span>sharshith280@gmail.com</span>
+                        <small>5654335699</small>
+                    </td>
+                    <td>BCA</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>06 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="rejected">
+                    <td>#AI0008</td>
+                    <td>
+                        <strong>darshan</strong>
+                    </td>
+                    <td>
+                        <span>darshan@gmail.com</span>
+                        <small>9738293287</small>
+                    </td>
+                    <td>B.Tech Civil</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                    <td>08 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Rejected with feedback</span>
+                            
+                                <p class="reason-text">Academic information could not be verified.</p>
+                            
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0009</td>
+                    <td>
+                        <strong>shashi</strong>
+                    </td>
+                    <td>
+                        <span>shashi@gmail.com</span>
+                        <small>9812626827</small>
+                    </td>
+                    <td>MBA</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 120,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>08 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0010</td>
+                    <td>
+                        <strong>Vedanth G</strong>
+                    </td>
+                    <td>
+                        <span>vedanthg@gmil.com</span>
+                        <small>8747874655</small>
+                    </td>
+                    <td>BBA</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>11 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="rejected">
+                    <td>#AI0011</td>
+                    <td>
+                        <strong>shashank</strong>
+                    </td>
+                    <td>
+                        <span>shashank@gmail.com</span>
+                        <small>7276256455</small>
+                    </td>
+                    <td>B.Tech Mechanical</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                    <td>11 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Rejected with feedback</span>
+                            
+                                <p class="reason-text">Academic information could not be verified.</p>
+                            
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0012</td>
+                    <td>
+                        <strong>chandana</strong>
+                    </td>
+                    <td>
+                        <span>chandanagowda@gmail.com</span>
+                        <small>8467548644</small>
+                    </td>
+                    <td>B.Tech Civil</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Paid
+                        </span>
+                        <small>Rs. 95,000 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>12 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0013</td>
+                    <td>
+                        <strong>abc</strong>
+                    </td>
+                    <td>
+                        <span>abc@gmail.com</span>
+                        <small>8675646654</small>
+                    </td>
+                    <td>B.Tech Mechanical</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>20 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="rejected">
+                    <td>#AI0014</td>
+                    <td>
+                        <strong>sanjay123</strong>
+                    </td>
+                    <td>
+                        <span>sanjaygwd2002@gmail</span>
+                        <small>8618017110</small>
+                    </td>
+                    <td>BBA</td>
+                    <td>
+                        
+                        
+                            <span class="muted">Not uploaded</span>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                    <td>20 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Rejected with feedback</span>
+                            
+                                <p class="reason-text">no proper mail id</p>
+                            
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0015</td>
+                    <td>
+                        <strong>Suhas M</strong>
+                    </td>
+                    <td>
+                        <span>suhasmgowdasuhas@gmail.com</span>
+                        <small>7236387522</small>
+                    </td>
+                    <td>MBA</td>
+                    <td>
+                        
+                        
+                            <div class="document-list compact">
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522083349629531_photo_Screenshot_2026-03-30_190237.png" target="_blank" rel="noopener">Doc 1</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522083349633346_id_proof_Screenshot_2026-03-30_190237.png" target="_blank" rel="noopener">Doc 2</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522083349633346_marksheet_Screenshot_2026-03-30_190237.png" target="_blank" rel="noopener">Doc 3</a>
+                                
+                            </div>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Partially Paid
+                        </span>
+                        <small>Rs. 40,000 / Rs. 120,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Applied
+                        </span>
+                        
+                            <small>Standard Hostel</small>
+                            <small>Rs. 36,000 / Rs. 72,000</small>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>22 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0016</td>
+                    <td>
+                        <strong>adarsh</strong>
+                    </td>
+                    <td>
+                        <span>itsadhu@gmail.com</span>
+                        <small>1122334455</small>
+                    </td>
+                    <td>BCA</td>
+                    <td>
+                        
+                        
+                            <div class="document-list compact">
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522085548012585_photo_Screenshot_2026-05-19_222913.png" target="_blank" rel="noopener">Doc 1</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522085548016992_id_proof_Screenshot_2026-01-28_192347.png" target="_blank" rel="noopener">Doc 2</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522085548019740_marksheet_Screenshot_2026-03-20_190136.png" target="_blank" rel="noopener">Doc 3</a>
+                                
+                            </div>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>22 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0017</td>
+                    <td>
+                        <strong>harshith</strong>
+                    </td>
+                    <td>
+                        <span>harsha@gmil.com</span>
+                        <small>8785643564</small>
+                    </td>
+                    <td>B.Tech Civil</td>
+                    <td>
+                        
+                        
+                            <div class="document-list compact">
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522092405884925_photo_WIN_20260511_10_49_46_Pro.jpg" target="_blank" rel="noopener">Doc 1</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522092405884925_id_proof_SHASHI_CERTIFCATE.jpeg" target="_blank" rel="noopener">Doc 2</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522092405897580_marksheet_resume_template.jpeg" target="_blank" rel="noopener">Doc 3</a>
+                                
+                            </div>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Paid
+                        </span>
+                        <small>Rs. 95,000 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Applied
+                        </span>
+                        
+                            <small>Premium Hostel</small>
+                            <small>Rs. 92,000 / Rs. 92,000</small>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>22 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="rejected">
+                    <td>#AI0018</td>
+                    <td>
+                        <strong>chetan</strong>
+                    </td>
+                    <td>
+                        <span>chetan@gmail.com</span>
+                        <small>8236746474</small>
+                    </td>
+                    <td>B.Tech Computer Science</td>
+                    <td>
+                        
+                        
+                            <div class="document-list compact">
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133528927451_photo_suhas_certi3.png" target="_blank" rel="noopener">Doc 1</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133528932228_id_proof_SHASHI_CERTIFCATE.jpeg" target="_blank" rel="noopener">Doc 2</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133528936685_marksheet_SHASHI_CERTIFCATE2.jpeg" target="_blank" rel="noopener">Doc 3</a>
+                                
+                            </div>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                    <td>22 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Rejected with feedback</span>
+                            
+                                <p class="reason-text">Academic information could not be verified.</p>
+                            
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0019</td>
+                    <td>
+                        <strong>Darshan G</strong>
+                    </td>
+                    <td>
+                        <span>darshang@gmail.com</span>
+                        <small>7736373671</small>
+                    </td>
+                    <td>B.Tech Computer Science</td>
+                    <td>
+                        
+                        
+                            <div class="document-list compact">
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133634647454_photo_Lenovo.jpg" target="_blank" rel="noopener">Doc 1</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133634648780_id_proof_Lenovo_Logo.png" target="_blank" rel="noopener">Doc 2</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133634648780_marksheet_resume_template.jpeg" target="_blank" rel="noopener">Doc 3</a>
+                                
+                            </div>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 95,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>22 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="pending">
+                    <td>#AI0020</td>
+                    <td>
+                        <strong>Sanjay K G</strong>
+                    </td>
+                    <td>
+                        <span>sanjaykg@gmail.com</span>
+                        <small>8724747646</small>
+                    </td>
+                    <td>BBA</td>
+                    <td>
+                        
+                        
+                            <div class="document-list compact">
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133750630383_photo_INTEL_CORE_ULTRA.jpeg" target="_blank" rel="noopener">Doc 1</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133750630383_id_proof_Lenovo_Logo.png" target="_blank" rel="noopener">Doc 2</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260522133750630383_marksheet_Lenovo.jpg" target="_blank" rel="noopener">Doc 3</a>
+                                
+                            </div>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Unpaid
+                        </span>
+                        <small>Rs. 0 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Not Applied
+                        </span>
+                        
+                    </td>
+                    <td><span class="status-badge status-pending">Pending</span></td>
+                    <td>22 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <form method="POST" action="/approve/20" class="inline-form">
+                                <button type="submit" class="btn small approve">Approve</button>
+                            </form>
+                            <form method="POST" action="/reject/20" class="reject-form">
+                                <select class="reason-select" onchange="fillReason(this, 'rejection_reason_20')">
+                                    <option value="">Select a rejection reason</option>
+                                    <option value="Required documents are missing.">Missing documents</option>
+                                    <option value="Academic information could not be verified.">Academic info not verified</option>
+                                    <option value="The application contains incorrect or incomplete personal details.">Incorrect personal details</option>
+                                    <option value="Minimum eligibility criteria were not met for the selected course.">Eligibility criteria not met</option>
+                                    <option value="Duplicate application found for this student.">Duplicate application</option>
+                                </select>
+                                <textarea id="rejection_reason_20" name="rejection_reason" placeholder="Reason for rejection" required></textarea>
+                                <button type="submit" class="btn small reject">Reject</button>
+                            </form>
+                        
+                    </td>
+                </tr>
+                
+                <tr data-status="approved">
+                    <td>#AI0021</td>
+                    <td>
+                        <strong>Suhas M</strong>
+                    </td>
+                    <td>
+                        <span>suhasm@gmail.com</span>
+                        <small>7236635463</small>
+                    </td>
+                    <td>BCA</td>
+                    <td>
+                        
+                        
+                            <div class="document-list compact">
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260525054509588241_photo_suhas_certi3.png" target="_blank" rel="noopener">Doc 1</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260525054509590304_id_proof_resume_template.jpeg" target="_blank" rel="noopener">Doc 2</a>
+                                
+                                    <a href="http://127.0.0.1:5000/static/uploads/20260525054509592316_marksheet_SHASHI_CERTIFCATE.jpeg" target="_blank" rel="noopener">Doc 3</a>
+                                
+                            </div>
+                        
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-pending">
+                            Partially Paid
+                        </span>
+                        <small>Rs. 20,000 / Rs. 58,000</small>
+                    </td>
+                    <td>
+                        
+                        <span class="status-badge status-approved">
+                            Applied
+                        </span>
+                        
+                            <small>Standard Hostel</small>
+                            <small>Rs. 20,000 / Rs. 72,000</small>
+                        
+                    </td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                    <td>25 May 2026</td>
+                    <td class="validation-cell">
+                        
+                            <span class="muted">Already reviewed</span>
+                        
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+        <span>Aurora Institute of Technology</span>
+        <span>Admissions helpdesk: admissions@aurora.edu</span>
+    </footer>
+
+    <script src="http://127.0.0.1:5000/static/js/main.js"></script>
+</body>
+</html>

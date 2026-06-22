@@ -1,0 +1,227 @@
+[
+  {
+    "page": 1,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n1 \n \n \nCHAPTER 1 \nINTRODUCTION \n \n1.1 Introduction To Project \n \nThe project titled Student Admission and Status Tracking System is a \nproduction-grade, centralized web application engineered to simplify, automate, \nand digitize the process of registering, evaluating, and tracking student admission \napplications. In many educational institutions, prospective candidates encounter \nsignificant operational friction while submitting profiles a"
+  },
+  {
+    "page": 2,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n2 \n \n \n• To provide prospective students with a user-friendly, digital form interface \nto submit profiles from any location. \n• To drastically reduce manual record maintenance, minimizing storage costs \nand human handling errors. \n• To automate real-time status tracking, reducing the volume of incoming \ncommunication inquiries to the admissions office. \n• To equip administrators with a centralized, filtered view of all applicant \nrecords t"
+  },
+  {
+    "page": 3,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n3 \n \n \n• To ensure database structural flexibility: Integrating dynamic reflection \nutilities that check table integrity at startup, allowing for backward-\ncompatible schema updates mid-cycle without data loss. \n1.4 Modules of the Project \n \nThe platform segregates its operations into specific functional modules that \ncollaborate to execute the application lifecycle: \n1.4.1 Public Metrics & Discovery Module \nThis root-level module tracks a"
+  },
+  {
+    "page": 4,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n4 \n \n \nlogging into their session or trigger an on-demand targeted query via an email \nindex lookup form. \n1.4.5 Administrative Evaluation & Control Module \nThe governance center of the platform. Accessible only to verified administrative \nsessions, this module compiles every recorded applicant row entry into a master \ndashboard. It gives administrative users the specific programmatic controls to \nchange status fields to Approved or enforc"
+  },
+  {
+    "page": 5,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n5 \n \n \nThe future evolutionary scope of the project encompasses: \n• Automated SMTP Integration: Triggering automated, transactional emails \nto applicants immediately upon an administrative status modification. \n• Cloud Object Storage Pipelines: Connecting the intake form to secure \ncloud buckets (e.g., AWS S3) to support multi-format document uploads \n(e.g., transcripts and identity verifications). \n• Role-Based Access Control (RBAC) Scali"
+  },
+  {
+    "page": 6,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n6 \n \n \nCHAPTER 2 \nSYSTEM REQUIREMENT SPECIFICATION \n \n2.1 Introduction \nThe System Requirement Specification (SRS) serves as the foundational \narchitecture blueprint and the absolute baseline for the engineering lifecycle of the \nStudent Admission and Status Tracking System. By formalizing the structural \nparameters of the execution environment, the SRS acts as a binding technical \ncovenant that translates abstract institutional goals into"
+  },
+  {
+    "page": 7,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n7 \n \n \nagainst resource degradation, memory leaks, and performance bottlenecks, as \nengineers can programmatically tune parameters—such as SQLAlchemy's \nconnection pooling or SQLite’s execution hooks—to perfectly match the CPU and \nstorage limits of the target hardware. \nUltimately, a meticulously documented SRS streamlines the validation and \nauditing processes executed by system evaluators, institutional stakeholders, and \nquality assura"
+  },
+  {
+    "page": 8,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n8 \n \n \nComponent \nMinimum \nSpecification \nRecommended \nSpecification \nPurpose \nRAM \n4 GB \n8 GB or higher \nMulti-threaded \nlocal \nserver \nruntime execution \nStorage \nSpace \n250 MB available \nallocation \n2 GB available SSD \nspace \nLocal environment \npackages \n& \ndatabase files \nDisplay \n13-Inch \nScreen \n(1024x768 \nresolution) \n15.6-Inch \nScreen \n(1920x1080 \nFull \nHD) \nDeveloper \nUI \nconstruction \nand \ntesting \nPeripherals \nStandard \nKeyboard"
+  },
+  {
+    "page": 9,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n9 \n \n \n• Operating System Environment: Fully compatible across Microsoft \nWindows 10/11, Linux (Ubuntu/Debian distributions), and Apple macOS. \nWindows 11 was leveraged as the primary development platform due to its \nwidespread tool support. \n• Primary Language Runtime: Python 3.12.x (64-bit engine). \n• Core Web Server Framework: Flask 3.x (WSGI compliant). \n• Database Management Engine: SQLite3 (Serverless, zero-configuration \nembedded re"
+  },
+  {
+    "page": 10,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n10 \n \n \n2.4.2 Backend Tier \nPython and the Flask micro-framework serve as the core engines governing the \nentire server-side application lifecycle and workflow orchestration within the \nsystem. Flask’s primary technical advantage lies in its minimalist, WSGI-\ncompliant routing architecture, which intercepts incoming HTTP network requests \nand programmatically maps them to clean, modular Python controller functions. \nRather than imposing a "
+  },
+  {
+    "page": 11,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n11 \n \n \nengine. By serving as a mediator, the Flask controller abstracts complex database \noperations away from the template rendering layer. It utilizes the Flask-\nSQLAlchemy Object-Relational Mapper (ORM) to seamlessly translate incoming \nfrontend form inputs into object-oriented database models, execute targeted search \nqueries, and manage transactional commits. When a student submits a registration \npayload via the public interface, th"
+  },
+  {
+    "page": 12,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n12 \n \n \nbackground service management, which increases deployment complexity and \ninfrastructure costs. In contrast, SQLite functions as a serverless, zero-\nconfiguration database engine that compiles the entire relational schema into a \nsingle, compact binary file located directly within the application’s workspace \ndirectory path at instance/admissions.db. This file-level isolation simplifies \ndeployment pipelines, minimizes hardware res"
+  },
+  {
+    "page": 13,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n13 \n \n \nCHAPTER 3 \nSYSTEM STUDY \n \n3.1 Feasibility Study Definition \nBefore dedicating engineering resources to writing functional code, a formal \nfeasibility study was conducted to determine whether the proposed Student \nAdmission and Status Tracking System is practical, cost-effective, maintainable, \nand aligned with standard educational operating procedures. In software \nengineering, the feasibility assessment phase serves as a vital ga"
+  },
+  {
+    "page": 14,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n14 \n \n \ncomputer environments. Together, these four analytical assessments transform the \nproject from an isolated development attempt into a balanced, enterprise-ready \nsoftware solution. \n3.2 Economic Feasibility \nEconomic feasibility measures the financial impact of developing and maintaining \nthe application. The Student Admission and Status Tracking System is highly cost-\neffective, requiring minimal investment due to strategic archit"
+  },
+  {
+    "page": 15,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n15 \n \n \ninto progressive milestones allowed for granular time tracking and progress \nmonitoring. This deliberate engineering structure prevented the overlapping of \nunfinished workflows, allowing the development team to handle risks and edge \ncases long before they impacted the final production release line. \nThe implementation sequence began with rigorous Requirement Identification, \nwhere functional and data dependencies were mapped agai"
+  },
+  {
+    "page": 16,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n16 \n \n \n3.4 Operational Feasibility \nOperational feasibility assesses how effectively the software solves business \nchallenges and how easily users can adapt to it. The platform is designed to \nmaximize usability for two distinct groups of users: \n• Applicants: Can submit details and track their registration status \nindependently via a clean, self-explanatory web form without needing \ntechnical training. \n• Administrators: Benefit from a s"
+  },
+  {
+    "page": 17,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n17 \n \n \nCHAPTER 4 \nDESIGN DOCUMENT \n4.1 Introduction \nThe design chapter provides a structural blueprint of the application's inner data \nlogic and user interactions using unified modeling diagrams. In the discipline of \nsoftware engineering, translating abstract business logic and functional criteria into \nconcrete visual models is an essential step before entering the production \ndeployment pipeline. These modeling diagrams act as a form"
+  },
+  {
+    "page": 18,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n18 \n \n \nDiagrams, the system visualizes the entire transaction lifecycle. It tracks data from \nraw frontend text entries, passes it through the validation filters of the Flask \ncontroller, and saves it into persistent database blocks. This transactional pipeline \nis complemented by Entity-Relationship diagrams. These diagrams act as a data \ndictionary that details field requirements, primary key constraints, unique column \nindices, and def"
+  },
+  {
+    "page": 19,
+    "images": 1,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n19 \n \n \nmanual operational errors, and creates a clear blueprint for maintaining clean, \nhighly optimized database performance. Data Flow Diagrams provide a clear \ngraphical map showing how information moves through the application, moving \nfrom external inputs through the processing tier and down into storage. \n \n4.2.1 Zero-Level DFD (Context Diagram) \nThe Context Diagram, formally classified as a Zero-Level Data Flow Diagram \n(DFD), esta"
+  },
+  {
+    "page": 20,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n20 \n \n \nconfigurations. By treating the platform as a unified structural node, the Context \nDiagram focuses entirely on tracking the high-level communications that cross the \nsystem boundary. This approach provides developers, system auditors, and project \nevaluators with an unambiguous view of how data parameters are exchanged with \nthe outside world. \nThis specialized structural layout systematically manages system interactions by \ntrack"
+  },
+  {
+    "page": 21,
+    "images": 1,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n21 \n \n \n4.2.2 First-Level DFD (Functional Decomposition) \nThe First-Level Data Flow Diagram (DFD) functions as an architectural \ndecomposition layer, breaking down the single, aggregate node of the main \napplication context into its underlying individual functional processes. In complex \nweb engine engineering, a high-level view is insufficient for mapping out route-\nspecific micro-transactions, local variable allocations, and database sta"
+  },
+  {
+    "page": 22,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n22 \n \n \nCHAPTER 5 \nIMPLEMENTATION AND TESTING \n \n5.1 Implementation Overview \nThe system implementation phase acts as the critical bridge where abstract \narchitectural blueprints and conceptual software models are transformed into a \nfunctional, tangible application. During this stage, the focus shifts from theoretical \nplanning to the tactical execution of requirements, prioritizing the construction of a \nrobust and maintainable codebase."
+  },
+  {
+    "page": 23,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n23 \n \n \nnatively with the Flask web framework. This tool is instrumental in handling \nCRUD (Create, Read, Update, Delete) operations, abstracting complex SQL \nqueries into intuitive Python commands that interact smoothly with the SQLite \ndatabase \nfile \n(instance/admissions.db). \nBy \nutilizing \nSQLAlchemy, \nthe \nimplementation gains an inherent layer of protection against common \nvulnerabilities such as SQL injection, as the ORM parameteri"
+  },
+  {
+    "page": 24,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n24 \n \n \n5.2.1 models.py \nPython \nfrom flask_sqlalchemy import SQLAlchemy \nfrom datetime import datetime \n \ndb = SQLAlchemy() \n \nclass Student(db.Model): \n    id = db.Column(db.Integer, primary_key=True) \n    full_name = db.Column(db.String(100), nullable=False) \n    email = db.Column(db.String(100), unique=True, nullable=False) \n    phone = db.Column(db.String(15)) \n    course = db.Column(db.String(100), nullable=False) \n    application_st"
+  },
+  {
+    "page": 25,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n25 \n \n \n5.2.2 config.py \nPython \nimport os \n \nclass Config: \n    SECRET_KEY = \"your-secret-key-change-this-in-production\" \n    ADMIN_USERNAME = os.environ.get(\"ADMIN_USERNAME\", \"admin\") \n    ADMIN_PASSWORD = os.environ.get(\"ADMIN_PASSWORD\", \"admin123\") \n \n    BASE_DIR = os.path.abspath(os.path.dirname(__file__)) \n    SQLALCHEMY_DATABASE_URI = \"sqlite:///\" + os.path.join( \n        BASE_DIR, \"instance\", \"admissions.db\" \n    ) \n    SQLALCHEMY"
+  },
+  {
+    "page": 26,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n26 \n \n \napp = Flask(__name__) \napp.config.from_object(Config) \napp.secret_key = Config.SECRET_KEY \n \ndb.init_app(app) \n \ndef ensure_student_schema(): \n    inspector = inspect(db.engine) \n    columns = {column[\"name\"] for column in inspector.get_columns(\"student\")} \n \n    if \"rejection_reason\" not in columns: \n        db.session.execute(text(\"ALTER \nTABLE \nstudent \nADD \nCOLUMN \nrejection_reason TEXT\")) \n        db.session.commit() \n \nwith a"
+  },
+  {
+    "page": 27,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n27 \n \n \n        if not session.get(\"admin_logged_in\"): \n            flash(\"Please login as admin to continue.\", \"danger\") \n            return redirect(url_for(\"admin_login\")) \n        return view_func(*args, **kwargs) \n    return wrapped_view \n \n@app.route(\"/\") \ndef home(): \n    total_applications = Student.query.count() \n    approved_applications \n= \nStudent.query.filter_by(application_status=\"Approved\").count() \n    pending_applications "
+  },
+  {
+    "page": 28,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n28 \n \n \n    if request.method == \"POST\": \n        full_name = request.form[\"full_name\"] \n        email = request.form[\"email\"] \n        phone = request.form[\"phone\"] \n        course = request.form[\"course\"] \n \n        existing_student = Student.query.filter_by(email=email).first() \n        if existing_student: \n            flash(\"This email is already registered!\", \"danger\") \n            return redirect(url_for(\"apply\")) \n \n        new_stu"
+  },
+  {
+    "page": 29,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n29 \n \n \n            flash(\"This email is already registered!\", \"danger\") \n            return redirect(url_for(\"apply\")) \n \n        new_student = Student( \n            full_name=full_name, email=email, phone=phone, course=course \n        ) \n \n        db.session.add(new_student) \n        db.session.commit() \n \n        flash(\"Application submitted successfully!  \", \"success\") \n        return redirect(url_for(\"home\")) \n \n    return render_temp"
+  },
+  {
+    "page": 30,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n30 \n \n \n            flash(\"Login successful!\", \"success\") \n            return redirect(url_for(\"status\")) \n        else: \n            flash(\"Email not found. Please apply first.\", \"danger\") \n            return redirect(url_for(\"login\")) \n    return render_template(\"login.html\") \n \n@app.route(\"/status\", methods=[\"GET\", \"POST\"]) \ndef status(): \n    if request.method == \"POST\": \n        email = request.form[\"email\"] \n        student = Student"
+  },
+  {
+    "page": 31,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n31 \n \n \n    return render_template(\"status.html\") \n \n@app.route(\"/admin\") \n@admin_required \ndef admin(): \n    students = Student.query.all() \n    return render_template(\"admin.html\", students=students) \n \n@app.route(\"/admin/login\", methods=[\"GET\", \"POST\"]) \ndef admin_login(): \n    if request.method == \"POST\": \n        username = request.form[\"username\"].strip() \n        password = request.form[\"password\"] \n \n        if ( \n            usern"
+  },
+  {
+    "page": 32,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n32 \n \n \n        flash(\"Invalid admin username or password.\", \"danger\") \n        return redirect(url_for(\"admin_login\")) \n \n    return render_template(\"admin_login.html\") \n \n@app.route(\"/admin/logout\") \ndef admin_logout(): \n    session.pop(\"admin_logged_in\", None) \n    flash(\"Admin logged out successfully.\", \"success\") \n    return redirect(url_for(\"admin_login\")) \n \n@app.route(\"/approve/<int:student_id>\", methods=[\"POST\"]) \n@admin_required "
+  },
+  {
+    "page": 33,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n33 \n \n \n@admin_required \ndef reject(student_id): \n    student = Student.query.get_or_404(student_id) \n    rejection_reason = request.form[\"rejection_reason\"].strip() \n \n    if not rejection_reason: \n        flash(\"Please provide a reason before rejecting the student.\", \"danger\") \n        return redirect(url_for(\"admin\")) \n \n    student.application_status = \"Rejected\" \n    student.rejection_reason = rejection_reason \n    db.session.commit()"
+  },
+  {
+    "page": 34,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n34 \n \n \n    return redirect(url_for(\"admin\")) \n \n@app.route(\"/reject/<int:student_id>\", methods=[\"POST\"]) \n@admin_required \ndef reject(student_id): \n    student = Student.query.get_or_404(student_id) \n    rejection_reason = request.form[\"rejection_reason\"].strip() \n \n    if not rejection_reason: \n        flash(\"Please provide a reason before rejecting the student.\", \"danger\") \n        return redirect(url_for(\"admin\")) \n \n    student.applic"
+  },
+  {
+    "page": 35,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n35 \n \n \nCHAPTER 6 \nCONCLUSION \n6.1 Testing Methodology \nTo verify that the portal functions reliably, handles security correctly, and prevents \ndata entry issues under real-world conditions, the application was evaluated using \nthree testing approaches: Unit Testing, Integration Testing, and Functionality \nTesting. \n• Unit Testing: Verified specific modular functions independently. This \nincluded confirming that total application counters "
+  },
+  {
+    "page": 36,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n36 \n \n \nTest \nID \nTarget \nModule \nObjective / \nDescriptio\nn \nInput Vectors \nExpected \nResponse \nBehavior \nFinal \nResul\nt \nTC_0\n1 \nApplicatio\nn Intake \nVerify new \napplication \ncreates \na \nvalid \ndata \nrow. \nUnique \ndata \nvalues inside \nstandard text \ninputs \nCommit \nchanges, \ntrigger \nsuccess \nflash, update \ncounters \nPASS \nTC_0\n2 \nValidation \nControl \nVerify \nunique \nconstraints \nblock \nduplicate \nemails. \nExisting \nduplicate \nemail \nstri"
+  },
+  {
+    "page": 37,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n37 \n \n \nTest \nID \nTarget \nModule \nObjective / \nDescriptio\nn \nInput Vectors \nExpected \nResponse \nBehavior \nFinal \nResul\nt \ndetails. \nconfig keys \nadministrativ\ne overview \nTC_0\n5 \nGovernanc\ne Rules \nEnforce \na \nmandatory \ntext reason \nfor \napplication \nrejections. \nPOST request \nto \n/reject/id \nwith \nempty \ntext box \nBlock status \nflag update, \nroll \nback \ntransaction, \nshow error \nPASS \nTC_0\n6 \nStatus \nModule \nVerify \ntracking \ndisplay \nup"
+  },
+  {
+    "page": 38,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n38 \n \n \nCHAPTER 7 \nCONCLUSION & FUTURE ENHANCEMENTS \n7.1 Conclusion \nThe Student Admission and Status Tracking System has been successfully \ndesigned, implemented, and verified, providing an efficient digital alternative to \ntraditional, paper-based admissions processes. By leveraging Python, Flask, and \nSQLite, the platform minimizes computational overhead while maintaining \nstructural reliability and security. \nKey achievements of this p"
+  },
+  {
+    "page": 39,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n39 \n \n \n• Cloud Infrastructure Upgrades: Shifting the local app engine to a \nproduction WSGI container server (e.g., Gunicorn hosted on AWS or \nRender) and replacing SQLite with a managed PostgreSQL cloud instance. \n• Secure Document Uploads: Connecting form fields to cloud object storage \n(e.g., AWS S3 buckets) to let candidates upload and attach multi-format \ndocument verifications safely. \n• Advanced Access Controls: Expanding the autho"
+  },
+  {
+    "page": 40,
+    "images": 2,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n40 \n \n \nCHAPTER 8 \n \nSNAPSHOTS \n \n \n \n7.1 Home Page\n7.2 Application Form\n"
+  },
+  {
+    "page": 41,
+    "images": 2,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n41 \n \n \n \n \n7.3 Student Login\n7.4 Application Status\n"
+  },
+  {
+    "page": 42,
+    "images": 2,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n42 \n \n \n \n \n \n7.5 Document Upload Section\n7.6 Course and Fee Details\n"
+  },
+  {
+    "page": 43,
+    "images": 2,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n43 \n \n \n \n \n \n7.7 Admin Login\n7.8 Admin Dashboard\n"
+  },
+  {
+    "page": 44,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n44 \n \n \n \nBIBLIOGRAPHY \n \n \n1. SQLAlchemy Official Documentation \na. URL: https://www.sqlalchemy.org/ \nb. Description: Serving as the definitive reference guide for Object-\nRelational Mapping (ORM) techniques, this source provides \nfoundational definitions for database sessions, reflection tools, \nmetadata compilation, and data model mapping hooks. \n2. Jinja2 Templating Engine Documentation \na. URL: https://jinja.palletsprojects.com/ \nb. D"
+  },
+  {
+    "page": 45,
+    "images": 0,
+    "text_sample": "BGS-SARC 2025-26 \nCOLLEGE ADMISSION PORTAL \n6th Sem BCA \n45 \n \n \n5. Visual Studio Code Core Documentation \na. URL: https://code.visualstudio.com/docs \nb. Description: Providing technical overviews of the development \nenvironment used to write and manage the project code, including \nextension integrations, virtual environment mapping, and internal \ndebugging interfaces. \n6. The Unified Modeling Language (UML) Structural Specifications \na. URL: https://www.uml.org/ \nb. Description: The official st"
+  }
+]
